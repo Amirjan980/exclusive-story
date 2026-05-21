@@ -112,6 +112,30 @@
   }
     100% { transform: translateY(-300px) scale(2.5); opacity: 0; }
   }
+
+  /* Font fallbacks when Google Fonts unavailable */
+  @font-face {
+    font-family: 'Cinzel';
+    src: local('Palatino Linotype'), local('Palatino'), local('Book Antiqua');
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: local('Georgia'), local('Times New Roman');
+  }
+  body {
+    font-family: Georgia, 'Times New Roman', serif !important;
+  }
+  .header-sub, .header-exclusive span {
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-style: italic;
+  }
+  .header-title, .brand-name, .footer-stat-num, .brand-price, .spec-val, .cta-btn {
+    font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif !important;
+  }
+  .brand-model {
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-style: italic;
+  }
 </style>
 </head>
 <body>
@@ -517,7 +541,7 @@ window.addEventListener('load', function() {
         y: H - Math.random() * 150,
         r: 120 + Math.random() * 200,
         speed: 0.15 + Math.random() * 0.25,
-        opacity: 0.04 + Math.random() * 0.08,
+        opacity: 0.08 + Math.random() * 0.14,
         phase: Math.random() * Math.PI * 2,
         dx: (Math.random() - 0.5) * 0.3
       });
@@ -530,8 +554,8 @@ window.addEventListener('load', function() {
 
       // Базовый горизонтальный туман
       var baseGrad = ctx.createLinearGradient(0, H, 0, 0);
-      baseGrad.addColorStop(0,   'rgba(138,168,197,0.18)');
-      baseGrad.addColorStop(0.3, 'rgba(138,168,197,0.08)');
+      baseGrad.addColorStop(0,   'rgba(138,168,197,0.35)');
+      baseGrad.addColorStop(0.3, 'rgba(138,168,197,0.18)');
       baseGrad.addColorStop(0.7, 'rgba(138,168,197,0.02)');
       baseGrad.addColorStop(1,   'rgba(138,168,197,0)');
       ctx.fillStyle = baseGrad;
@@ -550,8 +574,8 @@ window.addEventListener('load', function() {
         }
 
         var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        grad.addColorStop(0,   'rgba(138,168,197,' + (p.opacity + pulse) + ')');
-        grad.addColorStop(0.4, 'rgba(138,168,197,' + (p.opacity * 0.5) + ')');
+        grad.addColorStop(0,   'rgba(138,168,197,' + ((p.opacity + pulse) * 2.5) + ')');
+        grad.addColorStop(0.4, 'rgba(138,168,197,' + (p.opacity * 1.2) + ')');
         grad.addColorStop(1,   'rgba(138,168,197,0)');
         ctx.fillStyle = grad;
         ctx.beginPath();

@@ -185,7 +185,7 @@
   <div class="watch-hero">
     <svg width="560" height="560" viewBox="0 0 560 560">
       <circle cx="280" cy="280" r="274" fill="none" stroke="#8aa8c5" stroke-width="0.8" opacity="0.3"/>
-      <g class="outer-ring">
+      <g class="outer-ring" style="transform-box:fill-box;transform-origin:center;">
         <circle cx="280" cy="280" r="255" fill="none" stroke="#b8c8d8" stroke-width="10" opacity="0.5"/>
         <circle cx="280" cy="280" r="255" fill="none" stroke="#b8c8d8" stroke-width="2" opacity="0.9"/>
         <circle cx="280" cy="280" r="242" fill="none" stroke="#b8c8d8" stroke-width="1.5" opacity="0.6"/>
@@ -293,7 +293,7 @@
         <line x1="280" y1="280" x2="280" y2="107" stroke="#e8eef5" stroke-width="4" stroke-linecap="round"/>
         <polygon points="280,90 274,112 286,112" fill="#e8eef5" opacity="0.9"/>
       </g>
-      <g class="seconds-hand">
+      <g id="seconds-hand-group">
         <line x1="280" y1="280" x2="280" y2="96" stroke="#b8c8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
         <line x1="280" y1="280" x2="280" y2="330" stroke="#b8c8d8" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
       </g>
@@ -461,5 +461,48 @@
   </svg>
 
 </div>
+
+<script>
+// Fix fonts
+document.documentElement.style.setProperty('--font-loaded', 'true');
+
+// Real-time clock with smooth animation
+function updateClock() {
+  var now = new Date();
+  var h = now.getHours() % 12;
+  var m = now.getMinutes();
+  var s = now.getSeconds();
+  var ms = now.getMilliseconds();
+  var frac = ms / 1000;
+
+  var totalSec = h*3600 + m*60 + s + frac;
+  var secDeg  = (totalSec % 60) / 60 * 360;
+  var minDeg  = (totalSec % 3600) / 3600 * 360;
+  var hourDeg = (totalSec % 43200) / 43200 * 360;
+
+  // Rotate hands using SVG transform attribute
+  var hourEl = document.querySelector('g[transform="rotate(305 280 280)"]');
+  var minEl  = document.querySelector('g[transform="rotate(60 280 280)"]');
+  var secEl  = document.getElementById('seconds-hand-group');
+
+  if (hourEl) hourEl.setAttribute('transform', 'rotate(' + hourDeg + ' 280 280)');
+  if (minEl)  minEl.setAttribute('transform',  'rotate(' + minDeg  + ' 280 280)');
+  if (secEl)  secEl.setAttribute('transform',  'rotate(' + secDeg  + ' 280 280)');
+
+  // Rotate wheel (outer-ring)
+  var wheel = document.querySelector('.outer-ring');
+  if (wheel) {
+    var elapsed = performance.now() / 1000;
+    var wheelDeg = (elapsed * 2) % 360; // 2 degrees per second = 1 full rotation per 180s
+    wheel.setAttribute('transform', 'rotate(' + wheelDeg + ' 280 280)');
+  }
+
+  requestAnimationFrame(updateClock);
+}
+
+window.addEventListener('load', function() {
+  updateClock();
+});
+</script>
 </body>
 </html>
